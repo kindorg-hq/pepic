@@ -1,7 +1,9 @@
 # Go with CGO and libvips: the tests and the binary share one environment.
 # Stage order is for the Build cache (kindorg-hq/ci README, "How Build
 # caches"): what changes least comes first.
-FROM alpine:edge AS build-env
+# Pinned, build and runtime alike: Alpine builds libvips 8.19+ without
+# vips7compat.h, which bimg includes (3.24 ships libvips 8.18).
+FROM alpine:3.24 AS build-env
 
 ENV GOOS=linux
 ENV CGO_CFLAGS_ALLOW="-Xpreprocessor"
@@ -35,7 +37,7 @@ FROM src AS builder
 RUN go build -o /build/app -ldflags="-s -w -h" .
 
 # The image: keep it the last stage, so a plain build yields it.
-FROM alpine:latest
+FROM alpine:3.24
 
 # vips-heif: HEIC/HEIF loader (iPhone photos), converted to JPEG on upload
 RUN apk --no-cache add ca-certificates mailcap ffmpeg vips vips-heif
