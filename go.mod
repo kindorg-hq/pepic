@@ -6,7 +6,7 @@ require (
 	github.com/flosch/pongo2 v0.0.0-20200529170236-5abacdfa4915
 	github.com/h2non/bimg v1.1.9
 	github.com/ilyakaznacheev/cleanenv v1.2.3
-	github.com/labstack/echo/v4 v4.16.1
+	github.com/labstack/echo/v4 v4.16.3
 	github.com/spf13/cobra v1.1.1
 	github.com/xfrr/goffmpeg v1.0.0
 )
