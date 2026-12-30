@@ -1,6 +1,7 @@
 # What ships is decided by the commit prefix (kindorg-hq/ci v4):
-# Go modules are runtime dependencies, so fix(deps) cuts a Release; Actions
-# and the Docker base images are chore(deps) and ship with the next one.
+# Go modules and the Docker base images are what runs, so fix(deps) cuts a
+# Release (ci CONTEXT: "Runtime dependency and base-image bumps are
+# fix(deps), so they ship"); Actions are chore(deps).
 version: 2
 updates:
   - package-ecosystem: gomod
@@ -17,4 +18,4 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: {interval: weekly}
-    commit-message: {prefix: "chore(deps)"}
+    commit-message: {prefix: "fix(deps)"}
